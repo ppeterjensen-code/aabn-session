@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Åbner Claude …</title>
+<style>
+body{margin:0;font:18px/1.5 -apple-system,system-ui,sans-serif;background:#f4f1ea;color:#1a1a1a}
+main{max-width:620px;margin:18vh auto;padding:0 20px}
+h1{font-size:30px;margin:0 0 12px}
+a.knap{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:10px;background:#c96442;color:#fff;text-decoration:none;font-weight:600}
+p.lille{color:#666;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Åbner Claude …</h1>
+<p id="m">Sig ja, hvis Chrome spørger, om den må åbne Claude. Sæt gerne flueben i «Tillad altid».</p>
+<a class="knap" id="go" href="#">Åbn i Claude</a>
+<p class="lille">Du kan lukke denne fane, når Claude er åbnet.</p>
+</main>
+<script>
+{
+  // Alt kommer efter # i adressen, så det aldrig sendes til nogen server.
+  const h = new URLSearchParams(location.hash.slice(1));
+  const q = h.get("q") || "";
+  const ud = new URLSearchParams();
+  if (q) ud.set("q", q);
+  for (const f of h.getAll("folder")) ud.append("folder", f);
+  const url = "claude://cowork/new" + (ud.toString() ? "?" + ud.toString().replace(/\+/g, "%20") : "");
+  document.getElementById("go").href = url;
+  if (q) location.href = url;
+  else document.getElementById("m").textContent = "Der fulgte ingen prompt med linket.";
+}
+</script>
+</body>
+</html>
